@@ -40,6 +40,7 @@ import {
 } from '@douyinfe/semi-icons';
 import { Link } from 'react-router-dom';
 import NoticeModal from '../../components/layout/NoticeModal';
+import PackageShowcase from './PackageShowcase';
 import {
   Moonshot,
   OpenAI,
@@ -333,6 +334,7 @@ const Home = () => {
               </div>
             </div>
           </div>
+          <PackageShowcase />
         </div>
       ) : (
         <div className='overflow-x-hidden w-full'>

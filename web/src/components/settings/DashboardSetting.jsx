@@ -25,6 +25,7 @@ import SettingsAnnouncements from '../../pages/Setting/Dashboard/SettingsAnnounc
 import SettingsFAQ from '../../pages/Setting/Dashboard/SettingsFAQ';
 import SettingsUptimeKuma from '../../pages/Setting/Dashboard/SettingsUptimeKuma';
 import SettingsDataDashboard from '../../pages/Setting/Dashboard/SettingsDataDashboard';
+import SettingsServiceStatus from '../../pages/Setting/Dashboard/SettingsServiceStatus';
 
 const DashboardSetting = () => {
   let [inputs, setInputs] = useState({
@@ -164,6 +165,11 @@ const DashboardSetting = () => {
         {/* Uptime Kuma 监控设置 */}
         <Card style={{ marginTop: '10px' }}>
           <SettingsUptimeKuma options={inputs} refresh={onRefresh} />
+        </Card>
+
+        {/* 内建服务状态监测 */}
+        <Card style={{ marginTop: '10px' }}>
+          <SettingsServiceStatus />
         </Card>
       </Spin>
     </>

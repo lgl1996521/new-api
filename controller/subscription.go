@@ -38,6 +38,53 @@ func GetSubscriptionPlans(c *gin.Context) {
 	common.ApiSuccess(c, result)
 }
 
+// PublicSubscriptionPlanDTO exposes only the public-safe fields of a plan
+// for the unauthenticated homepage pricing section. Third-party gateway IDs
+// (stripe_price_id, creem_product_id) are intentionally stripped.
+type PublicSubscriptionPlanDTO struct {
+	Id                      int     `json:"id"`
+	Title                   string  `json:"title"`
+	Subtitle                string  `json:"subtitle"`
+	PriceAmount             float64 `json:"price_amount"`
+	Currency                string  `json:"currency"`
+	DurationUnit            string  `json:"duration_unit"`
+	DurationValue           int     `json:"duration_value"`
+	CustomSeconds           int64   `json:"custom_seconds"`
+	SortOrder               int     `json:"sort_order"`
+	TotalAmount             int64   `json:"total_amount"`
+	QuotaResetPeriod        string  `json:"quota_reset_period"`
+	QuotaResetCustomSeconds int64   `json:"quota_reset_custom_seconds"`
+}
+
+// GetPublicSubscriptionPlans returns enabled plans without requiring login so
+// that the marketing homepage can render pricing cards.
+// GET /api/subscription/public_plans
+func GetPublicSubscriptionPlans(c *gin.Context) {
+	var plans []model.SubscriptionPlan
+	if err := model.DB.Where("enabled = ?", true).Order("sort_order desc, id desc").Find(&plans).Error; err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	result := make([]PublicSubscriptionPlanDTO, 0, len(plans))
+	for _, p := range plans {
+		result = append(result, PublicSubscriptionPlanDTO{
+			Id:                      p.Id,
+			Title:                   p.Title,
+			Subtitle:                p.Subtitle,
+			PriceAmount:             p.PriceAmount,
+			Currency:                p.Currency,
+			DurationUnit:            p.DurationUnit,
+			DurationValue:           p.DurationValue,
+			CustomSeconds:           p.CustomSeconds,
+			SortOrder:               p.SortOrder,
+			TotalAmount:             p.TotalAmount,
+			QuotaResetPeriod:        p.QuotaResetPeriod,
+			QuotaResetCustomSeconds: p.QuotaResetCustomSeconds,
+		})
+	}
+	common.ApiSuccess(c, result)
+}
+
 func GetSubscriptionSelf(c *gin.Context) {
 	userId := c.GetInt("id")
 	settingMap, _ := model.GetUserSetting(userId, false)

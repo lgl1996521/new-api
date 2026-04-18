@@ -118,6 +118,18 @@ func InitOptionMap() {
 	common.OptionMap["WaffoPancakeCurrency"] = setting.WaffoPancakeCurrency
 	common.OptionMap["WaffoPancakeUnitPrice"] = strconv.FormatFloat(setting.WaffoPancakeUnitPrice, 'f', -1, 64)
 	common.OptionMap["WaffoPancakeMinTopUp"] = strconv.Itoa(setting.WaffoPancakeMinTopUp)
+	common.OptionMap["AlipayEnabled"] = strconv.FormatBool(setting.AlipayEnabled)
+	common.OptionMap["AlipayAppId"] = setting.AlipayAppId
+	common.OptionMap["AlipayAppPrivateKey"] = setting.AlipayAppPrivateKey
+	common.OptionMap["AlipayPublicKey"] = setting.AlipayPublicKey
+	common.OptionMap["AlipayAppPublicCert"] = setting.AlipayAppPublicCert
+	common.OptionMap["AlipayRootCert"] = setting.AlipayRootCert
+	common.OptionMap["AlipayCertPublicKey"] = setting.AlipayCertPublicKey
+	common.OptionMap["AlipayIsProduction"] = strconv.FormatBool(setting.AlipayIsProduction)
+	common.OptionMap["AlipaySignType"] = setting.AlipaySignType
+	common.OptionMap["AlipayMinTopUp"] = strconv.Itoa(setting.AlipayMinTopUp)
+	common.OptionMap["AlipayReturnUrl"] = setting.AlipayReturnUrl
+	common.OptionMap["AlipayNotifyUrl"] = setting.AlipayNotifyUrl
 	common.OptionMap["TopupGroupRatio"] = common.TopupGroupRatio2JSONString()
 	common.OptionMap["Chats"] = setting.Chats2JsonString()
 	common.OptionMap["AutoGroups"] = setting.AutoGroups2JsonString()
@@ -443,6 +455,30 @@ func updateOptionMap(key string, value string) (err error) {
 		setting.WaffoPancakeUnitPrice, _ = strconv.ParseFloat(value, 64)
 	case "WaffoPancakeMinTopUp":
 		setting.WaffoPancakeMinTopUp, _ = strconv.Atoi(value)
+	case "AlipayEnabled":
+		setting.AlipayEnabled = value == "true"
+	case "AlipayAppId":
+		setting.AlipayAppId = value
+	case "AlipayAppPrivateKey":
+		setting.AlipayAppPrivateKey = value
+	case "AlipayPublicKey":
+		setting.AlipayPublicKey = value
+	case "AlipayAppPublicCert":
+		setting.AlipayAppPublicCert = value
+	case "AlipayRootCert":
+		setting.AlipayRootCert = value
+	case "AlipayCertPublicKey":
+		setting.AlipayCertPublicKey = value
+	case "AlipayIsProduction":
+		setting.AlipayIsProduction = value == "true"
+	case "AlipaySignType":
+		setting.AlipaySignType = value
+	case "AlipayMinTopUp":
+		setting.AlipayMinTopUp, _ = strconv.Atoi(value)
+	case "AlipayReturnUrl":
+		setting.AlipayReturnUrl = value
+	case "AlipayNotifyUrl":
+		setting.AlipayNotifyUrl = value
 	case "TopupGroupRatio":
 		err = common.UpdateTopupGroupRatioByJSONString(value)
 	case "GitHubClientId":

@@ -22,6 +22,8 @@ func SetApiRouter(router *gin.Engine) {
 		apiRouter.POST("/setup", controller.PostSetup)
 		apiRouter.GET("/status", controller.GetStatus)
 		apiRouter.GET("/uptime/status", controller.GetUptimeKumaStatus)
+		apiRouter.GET("/service-status", controller.GetPublicServiceStatus)
+		apiRouter.GET("/subscription/public_plans", controller.GetPublicSubscriptionPlans)
 		apiRouter.GET("/models", middleware.UserAuth(), controller.DashboardListModels)
 		apiRouter.GET("/status/test", middleware.AdminAuth(), controller.TestStatus)
 		apiRouter.GET("/notice", controller.GetNotice)
@@ -65,6 +67,9 @@ func SetApiRouter(router *gin.Engine) {
 			userRoute.GET("/logout", controller.Logout)
 			userRoute.POST("/epay/notify", controller.EpayNotify)
 			userRoute.GET("/epay/notify", controller.EpayNotify)
+			userRoute.POST("/pay/alipay/notify", controller.AlipayNotify)
+			userRoute.GET("/pay/alipay/return", controller.AlipayReturn)
+			userRoute.POST("/pay/alipay/return", controller.AlipayReturn)
 			userRoute.GET("/groups", controller.GetUserGroups)
 
 			selfRoute := userRoute.Group("/")
@@ -93,6 +98,7 @@ func SetApiRouter(router *gin.Engine) {
 				selfRoute.POST("/creem/pay", middleware.CriticalRateLimit(), controller.RequestCreemPay)
 				selfRoute.POST("/waffo/amount", controller.RequestWaffoAmount)
 				selfRoute.POST("/waffo/pay", middleware.CriticalRateLimit(), controller.RequestWaffoPay)
+				selfRoute.POST("/pay/alipay", middleware.CriticalRateLimit(), controller.RequestAlipay)
 				//selfRoute.POST("/waffo-pancake/amount", controller.RequestWaffoPancakeAmount)
 				//selfRoute.POST("/waffo-pancake/pay", middleware.CriticalRateLimit(), controller.RequestWaffoPancakePay)
 				selfRoute.POST("/aff_transfer", controller.TransferAffQuota)
@@ -135,6 +141,21 @@ func SetApiRouter(router *gin.Engine) {
 				adminRoute.GET("/2fa/stats", controller.Admin2FAStats)
 				adminRoute.DELETE("/:id/2fa", controller.AdminDisable2FA)
 			}
+		}
+
+		// Service Status management (admin)
+		serviceStatusAdmin := apiRouter.Group("/service-status/admin")
+		serviceStatusAdmin.Use(middleware.AdminAuth())
+		{
+			serviceStatusAdmin.GET("/lines", controller.AdminListServiceLines)
+			serviceStatusAdmin.POST("/lines", controller.AdminCreateServiceLine)
+			serviceStatusAdmin.PUT("/lines/:id", controller.AdminUpdateServiceLine)
+			serviceStatusAdmin.DELETE("/lines/:id", controller.AdminDeleteServiceLine)
+			serviceStatusAdmin.GET("/monitors", controller.AdminListServiceMonitors)
+			serviceStatusAdmin.POST("/monitors", controller.AdminCreateServiceMonitor)
+			serviceStatusAdmin.PUT("/monitors/:id", controller.AdminUpdateServiceMonitor)
+			serviceStatusAdmin.DELETE("/monitors/:id", controller.AdminDeleteServiceMonitor)
+			serviceStatusAdmin.POST("/monitors/:id/check", controller.AdminTriggerServiceMonitorCheck)
 		}
 
 		// Subscription billing (plans, purchase, admin management)

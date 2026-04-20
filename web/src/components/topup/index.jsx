@@ -281,6 +281,14 @@ const TopUp = () => {
           amount: parseInt(topUpCount),
           payment_method: 'stripe',
         });
+      } else if (payWay === 'alipay_official') {
+        // 支付宝官方接口
+        const ua = navigator.userAgent || '';
+        const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+        res = await API.post('/api/user/pay/alipay', {
+          amount: parseInt(topUpCount),
+          device: isMobile ? 'wap' : 'pc',
+        });
       } else {
         // 普通支付请求
         res = await API.post('/api/user/pay', {
@@ -295,6 +303,14 @@ const TopUp = () => {
           if (payWay === 'stripe') {
             // Stripe 支付回调处理
             window.open(data.pay_link, '_blank');
+          } else if (payWay === 'alipay_official') {
+            // 支付宝官方：直接跳转到网关返回的付款页
+            const payUrl = res.data?.url || data?.url;
+            if (payUrl) {
+              window.open(payUrl, '_blank');
+            } else {
+              showError(t('支付请求失败'));
+            }
           } else {
             // 普通支付表单提交
             let params = data;

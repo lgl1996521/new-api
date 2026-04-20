@@ -25,6 +25,7 @@ import SettingsPaymentGatewayStripe from '../../pages/Setting/Payment/SettingsPa
 import SettingsPaymentGatewayCreem from '../../pages/Setting/Payment/SettingsPaymentGatewayCreem';
 import SettingsPaymentGatewayWaffo from '../../pages/Setting/Payment/SettingsPaymentGatewayWaffo';
 import SettingsPaymentGatewayWaffoPancake from '../../pages/Setting/Payment/SettingsPaymentGatewayWaffoPancake';
+import SettingsPaymentGatewayAlipay from '../../pages/Setting/Payment/SettingsPaymentGatewayAlipay';
 import { API, showError, toBoolean } from '../../helpers';
 import { useTranslation } from 'react-i18next';
 
@@ -60,6 +61,19 @@ const PaymentSetting = () => {
     WaffoPancakeCurrency: 'USD',
     WaffoPancakeUnitPrice: 1.0,
     WaffoPancakeMinTopUp: 1,
+
+    AlipayEnabled: false,
+    AlipayAppId: '',
+    AlipayAppPrivateKey: '',
+    AlipayPublicKey: '',
+    AlipayAppPublicCert: '',
+    AlipayRootCert: '',
+    AlipayCertPublicKey: '',
+    AlipayIsProduction: false,
+    AlipaySignType: 'RSA2',
+    AlipayMinTopUp: 1,
+    AlipayReturnUrl: '',
+    AlipayNotifyUrl: '',
   });
 
   let [loading, setLoading] = useState(false);
@@ -186,6 +200,13 @@ const PaymentSetting = () => {
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Creem 设置')} itemKey='creem'>
               <SettingsPaymentGatewayCreem
+                options={inputs}
+                refresh={onRefresh}
+                hideSectionTitle
+              />
+            </Tabs.TabPane>
+            <Tabs.TabPane tab={t('支付宝官方')} itemKey='alipay-official'>
+              <SettingsPaymentGatewayAlipay
                 options={inputs}
                 refresh={onRefresh}
                 hideSectionTitle
